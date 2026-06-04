@@ -77,7 +77,18 @@ function toDigits(amount) {
 }
 
 function digitCells(amount) {
-  return toDigits(amount).map(d => `<td class="dc">${d || ''}</td>`).join('');
+  const digits = toDigits(amount);
+  const first = digits.findIndex(d => d !== 0);
+  if (first === -1) return '<td class="dc"></td>'.repeat(11);
+
+  // find last non-zero digit; always show at least through 元 (index 8)
+  let last = 8;
+  for (let i = 10; i > 8; i--) { if (digits[i] !== 0) { last = i; break; } }
+
+  return digits.map((d, i) => {
+    if (i < first || i > last) return '<td class="dc"></td>';
+    return `<td class="dc">${d}</td>`;
+  }).join('');
 }
 
 function blankCells(n = 11) {
