@@ -1,40 +1,34 @@
 'use strict';
 
-// ── State ────────────────────────────────────────────────
-let _id = 0;
-const state = { debit: [], credit: [] };
+const ROWS = 6;
 
-// ── Row CRUD ─────────────────────────────────────────────
-function addRow(side) {
-  const id = _id++;
-  const entry = { id, account: '', memo: '', amount: 0 };
-  state[side].push(entry);
+// ── State: fixed 6 rows each side ────────────────────────
+const state = {
+  debit:  Array.from({ length: ROWS }, () => ({ account: '', memo: '', amount: 0 })),
+  credit: Array.from({ length: ROWS }, () => ({ account: '', memo: '', amount: 0 })),
+};
 
-  const tbody = document.getElementById(side + '-body');
-  const tr = document.createElement('tr');
-  tr.dataset.id = id;
-  tr.innerHTML = `
-    <td><input type="text" placeholder="如：什支"></td>
-    <td><input type="text" placeholder="摘要說明"></td>
-    <td><input type="number" min="0" step="0.01" placeholder="0" class="amount-input"></td>
-    <td><button class="btn-remove" type="button" title="刪除此列">✕</button></td>
-  `;
-
-  const [acctIn, memoIn, amtIn] = tr.querySelectorAll('input');
-  acctIn.oninput = () => { entry.account = acctIn.value; save(); };
-  memoIn.oninput = () => { entry.memo   = memoIn.value; save(); };
-  amtIn.oninput  = () => { entry.amount = parseFloat(amtIn.value) || 0; refreshTotals(); save(); };
-  tr.querySelector('.btn-remove').onclick = () => { removeRow(side, id, tr); };
-
-  tbody.appendChild(tr);
+// ── Render rows ──────────────────────────────────────────
+function renderRows() {
+  ['debit', 'credit'].forEach(side => {
+    const tbody = document.getElementById(side + '-body');
+    tbody.innerHTML = '';
+    state[side].forEach((entry, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" placeholder="如：什支" value="${esc(entry.account)}"></td>
+        <td><input type="text" placeholder="摘要說明" value="${esc(entry.memo)}"></td>
+        <td><input type="number" min="0" step="0.01" placeholder="0" class="amount-input"
+             value="${entry.amount || ''}"></td>
+      `;
+      const [acctIn, memoIn, amtIn] = tr.querySelectorAll('input');
+      acctIn.oninput = () => { entry.account = acctIn.value; save(); };
+      memoIn.oninput = () => { entry.memo    = memoIn.value; save(); };
+      amtIn.oninput  = () => { entry.amount  = parseFloat(amtIn.value) || 0; refreshTotals(); save(); };
+      tbody.appendChild(tr);
+    });
+  });
   refreshTotals();
-}
-
-function removeRow(side, id, tr) {
-  state[side] = state[side].filter(e => e.id !== id);
-  tr.remove();
-  refreshTotals();
-  save();
 }
 
 // ── Totals & Balance ─────────────────────────────────────
@@ -53,10 +47,10 @@ function refreshTotals() {
   document.querySelector('#debit-sum strong').textContent  = fmt(dt);
   document.querySelector('#credit-sum strong').textContent = fmt(ct);
 
-  const notice = document.getElementById('balance-notice');
-  const anyData = state.debit.length > 0 || state.credit.length > 0;
+  const notice   = document.getElementById('balance-notice');
+  const hasData  = dt > 0 || ct > 0;
 
-  if (!anyData) {
+  if (!hasData) {
     notice.className = 'balance-notice hidden';
   } else if (Math.abs(dt - ct) < 0.005) {
     notice.className = 'balance-notice ok';
@@ -78,22 +72,18 @@ function toDigits(amount) {
 
 function digitCells(amount) {
   const digits = toDigits(amount);
-  const first = digits.findIndex(d => d !== 0);
+  const first  = digits.findIndex(d => d !== 0);
   if (first === -1) return '<td class="dc"></td>'.repeat(11);
 
-  // find last non-zero digit; always show at least through 元 (index 8)
-  let last = 8;
+  let last = 8; // 元
   for (let i = 10; i > 8; i--) { if (digits[i] !== 0) { last = i; break; } }
 
-  return digits.map((d, i) => {
-    if (i < first || i > last) return '<td class="dc"></td>';
-    return `<td class="dc">${d}</td>`;
-  }).join('');
+  return digits.map((d, i) =>
+    (i < first || i > last) ? '<td class="dc"></td>' : `<td class="dc">${d}</td>`
+  ).join('');
 }
 
-function blankCells(n = 11) {
-  return `<td class="dc"></td>`.repeat(n);
-}
+function blankCells() { return '<td class="dc"></td>'.repeat(11); }
 
 // ── Print ────────────────────────────────────────────────
 function printVoucher() {
@@ -117,12 +107,11 @@ function printVoucher() {
 
   const dt = sum(state.debit);
   const ct = sum(state.credit);
-  const maxRows = Math.max(state.debit.length, state.credit.length, 6);
 
   let rows = '';
-  for (let i = 0; i < maxRows; i++) {
-    const d = state.debit[i]  || { account: '', memo: '', amount: 0 };
-    const c = state.credit[i] || { account: '', memo: '', amount: 0 };
+  for (let i = 0; i < ROWS; i++) {
+    const d = state.debit[i];
+    const c = state.credit[i];
     rows += `<tr>
       <td class="tc">${esc(d.account)}</td>
       <td class="tc">${esc(d.memo)}</td>
@@ -139,9 +128,7 @@ function printVoucher() {
   document.getElementById('print-area').innerHTML = `
 <div class="voucher">
   <div class="v-head">
-    <div>
-      ${company ? `<div class="v-company">${esc(company)}</div>` : ''}
-    </div>
+    <div>${company ? `<div class="v-company">${esc(company)}</div>` : ''}</div>
     <div class="v-title">轉 帳 傳 票</div>
     <div class="v-meta">
       <table>
@@ -157,28 +144,34 @@ function printVoucher() {
     <span>（貸方）</span>
   </div>
 
-  <table class="v-table">
-    <thead>
-      <tr>
-        <th rowspan="2" class="th-acct">會計科目</th>
-        <th rowspan="2" class="th-memo">摘　要</th>
-        <th colspan="11" class="th-amt">金　額</th>
-        <th rowspan="2" class="th-acct">會計科目</th>
-        <th rowspan="2" class="th-memo">摘　要</th>
-        <th colspan="11" class="th-amt">金　額</th>
-      </tr>
-      <tr>${dh}${dh}</tr>
-    </thead>
-    <tbody>${rows}</tbody>
-    <tfoot>
-      <tr class="total-row">
-        <td class="tc" colspan="2">合　計</td>
-        ${digitCells(dt)}
-        <td class="tc" colspan="2">合　計</td>
-        ${digitCells(ct)}
-      </tr>
-    </tfoot>
-  </table>
+  <div class="v-body">
+    <table class="v-table">
+      <thead>
+        <tr>
+          <th rowspan="2" class="th-acct">會計科目</th>
+          <th rowspan="2" class="th-memo">摘　要</th>
+          <th colspan="11" class="th-amt">金　額</th>
+          <th rowspan="2" class="th-acct">會計科目</th>
+          <th rowspan="2" class="th-memo">摘　要</th>
+          <th colspan="11" class="th-amt">金　額</th>
+        </tr>
+        <tr>${dh}${dh}</tr>
+      </thead>
+      <tbody>${rows}</tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td class="tc" colspan="2">合　計</td>
+          ${digitCells(dt)}
+          <td class="tc" colspan="2">合　計</td>
+          ${digitCells(ct)}
+        </tr>
+      </tfoot>
+    </table>
+    <div class="v-attached-col">
+      <div class="v-attached-label">附單據</div>
+      <div class="v-attached-zhang">${esc(attached)}<br>張</div>
+    </div>
+  </div>
 
   <div class="v-footer">
     <div class="v-sigs">
@@ -195,7 +188,6 @@ function printVoucher() {
           <div class="sig-val">${esc(val)}</div>
         </div>`).join('')}
     </div>
-    <div class="v-attached">附單據 ${esc(attached)} 張</div>
   </div>
 </div>`;
 
@@ -210,20 +202,15 @@ function esc(str) {
 function clearForm() {
   if (!confirm('確定要清除所有資料嗎？')) return;
 
-  const fields = [
-    'total-no','transfer-no','roc-year','month','day','attached-docs',
-    'sig-approve','sig-accounting','sig-review','sig-cashier','sig-posted','sig-prepared',
-    'company-name'
-  ];
-  fields.forEach(id => { document.getElementById(id).value = ''; });
+  ['total-no','transfer-no','roc-year','month','day','attached-docs',
+   'sig-approve','sig-accounting','sig-review','sig-cashier','sig-posted',
+   'sig-prepared','company-name'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
 
-  state.debit  = [];
-  state.credit = [];
-  document.getElementById('debit-body').innerHTML  = '';
-  document.getElementById('credit-body').innerHTML = '';
-  refreshTotals();
-  for (let i = 0; i < 6; i++) addRow('debit');
-  for (let i = 0; i < 6; i++) addRow('credit');
+  state.debit  = Array.from({ length: ROWS }, () => ({ account: '', memo: '', amount: 0 }));
+  state.credit = Array.from({ length: ROWS }, () => ({ account: '', memo: '', amount: 0 }));
+  renderRows();
   localStorage.removeItem('voucher_draft');
 }
 
@@ -235,7 +222,11 @@ function save() {
    'sig-posted','sig-prepared'].forEach(id => {
     meta[id] = document.getElementById(id).value;
   });
-  localStorage.setItem('voucher_draft', JSON.stringify({ meta, debit: state.debit, credit: state.credit }));
+  localStorage.setItem('voucher_draft', JSON.stringify({
+    meta,
+    debit:  state.debit,
+    credit: state.credit,
+  }));
 }
 
 function restore() {
@@ -247,35 +238,16 @@ function restore() {
       const el = document.getElementById(id);
       if (el) el.value = val;
     });
-    (data.debit  || []).forEach(e => restoreRow('debit',  e));
-    (data.credit || []).forEach(e => restoreRow('credit', e));
-    refreshTotals();
+    const pad = rows => {
+      const filled = (rows || []).slice(0, ROWS);
+      while (filled.length < ROWS) filled.push({ account: '', memo: '', amount: 0 });
+      return filled;
+    };
+    state.debit  = pad(data.debit);
+    state.credit = pad(data.credit);
+    renderRows();
     return true;
   } catch { return false; }
-}
-
-function restoreRow(side, entry) {
-  const id = _id++;
-  entry.id = id;
-  state[side].push(entry);
-
-  const tbody = document.getElementById(side + '-body');
-  const tr = document.createElement('tr');
-  tr.dataset.id = id;
-  tr.innerHTML = `
-    <td><input type="text" placeholder="如：什支" value="${esc(entry.account)}"></td>
-    <td><input type="text" placeholder="摘要說明" value="${esc(entry.memo)}"></td>
-    <td><input type="number" min="0" step="0.01" placeholder="0" class="amount-input" value="${entry.amount || ''}"></td>
-    <td><button class="btn-remove" type="button" title="刪除此列">✕</button></td>
-  `;
-
-  const [acctIn, memoIn, amtIn] = tr.querySelectorAll('input');
-  acctIn.oninput = () => { entry.account = acctIn.value; save(); };
-  memoIn.oninput = () => { entry.memo   = memoIn.value; save(); };
-  amtIn.oninput  = () => { entry.amount = parseFloat(amtIn.value) || 0; refreshTotals(); save(); };
-  tr.querySelector('.btn-remove').onclick = () => { removeRow(side, id, tr); };
-
-  tbody.appendChild(tr);
 }
 
 // ── Meta field auto-save ─────────────────────────────────
@@ -290,16 +262,8 @@ function bindMetaSave() {
 
 // ── Init ─────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('debit-add-btn').onclick  = () => { addRow('debit');  save(); };
-  document.getElementById('credit-add-btn').onclick = () => { addRow('credit'); save(); };
   document.getElementById('print-btn').onclick = printVoucher;
   document.getElementById('clear-btn').onclick = clearForm;
-
   bindMetaSave();
-
-  const restored = restore();
-  if (!restored) {
-    for (let i = 0; i < 6; i++) addRow('debit');
-    for (let i = 0; i < 6; i++) addRow('credit');
-  }
+  if (!restore()) renderRows();
 });

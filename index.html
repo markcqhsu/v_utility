@@ -43,13 +43,6 @@
             <input id="day" type="number" placeholder="1" min="1" max="31" class="date-part"> 日
           </div>
         </label>
-        <label class="field">
-          <span>附單據張數</span>
-          <div class="docs-row">
-            <input id="attached-docs" type="number" min="0" placeholder="0">
-            <span>張</span>
-          </div>
-        </label>
       </div>
     </div>
 
@@ -69,12 +62,10 @@
                 <th>會計科目</th>
                 <th>摘要</th>
                 <th>金額（元）</th>
-                <th class="btn-col"></th>
               </tr>
             </thead>
             <tbody id="debit-body"></tbody>
           </table>
-          <button class="btn-add" id="debit-add-btn">＋ 新增借方項目</button>
         </div>
 
         <div class="entries-divider"></div>
@@ -91,16 +82,23 @@
                 <th>會計科目</th>
                 <th>摘要</th>
                 <th>金額（元）</th>
-                <th class="btn-col"></th>
               </tr>
             </thead>
             <tbody id="credit-body"></tbody>
           </table>
-          <button class="btn-add" id="credit-add-btn">＋ 新增貸方項目</button>
         </div>
       </div>
 
       <div id="balance-notice" class="balance-notice hidden"></div>
+
+      <!-- 附單據（表格右側，對應原始表單位置） -->
+      <div class="attached-strip">
+        <div class="attached-strip-label">附<br>單<br>據</div>
+        <div class="attached-strip-bottom">
+          <input id="attached-docs" type="number" min="0" placeholder="0">
+          <span>張</span>
+        </div>
+      </div>
     </div>
 
     <!-- 簽核欄位 -->
@@ -122,7 +120,7 @@
       <button class="btn-secondary" id="clear-btn">清除重填</button>
     </div>
 
-    <div class="version-tag">v1.1.0</div>
+    <div class="version-tag">v1.2.0</div>
   </main>
 </div>
 

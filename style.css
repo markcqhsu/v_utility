@@ -108,8 +108,9 @@
   .entries-card { padding: 24px; }
   .entries-grid {
     display: grid;
-    grid-template-columns: 1fr 1px 1fr;
+    grid-template-columns: 1fr 1px 1fr auto;
     gap: 24px;
+    align-items: stretch;
   }
   .entries-divider { background: var(--border); }
 
@@ -172,6 +173,47 @@
     transition: background 0.12s;
   }
   .btn-add:hover { background: var(--primary-light); }
+
+  /* 附單據 strip (right of entries) */
+  .attached-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border-left: 2px solid var(--border);
+    padding: 8px 10px;
+    min-width: 56px;
+    background: #fafbfc;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .attached-strip-label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--primary);
+    line-height: 1.8;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+  .attached-strip-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .attached-strip-bottom input {
+    width: 44px;
+    padding: 6px 4px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 0.9rem;
+  }
+  .attached-strip-bottom input:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
 
   /* Balance Notice */
   .balance-notice {
@@ -337,6 +379,39 @@
     vertical-align: middle;
   }
   .total-row td { font-weight: bold; border-top: 2px solid #000; }
+
+  /* Table body + attached column wrapper */
+  .v-body {
+    display: flex;
+    align-items: stretch;
+  }
+  .v-table { flex: 1; min-width: 0; }
+
+  /* 附單據 vertical column */
+  .v-attached-col {
+    border-left: 1px solid #000;
+    width: 18pt;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3pt 2pt;
+  }
+  .v-attached-label {
+    writing-mode: vertical-lr;
+    text-orientation: mixed;
+    font-size: 8.5pt;
+    text-align: center;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 4pt;
+  }
+  .v-attached-zhang {
+    font-size: 8.5pt;
+    text-align: center;
+    line-height: 1.4;
+  }
 
   /* Footer */
   .v-footer {
