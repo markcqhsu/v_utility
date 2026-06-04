@@ -2,16 +2,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --primary:       #1a4b8c;
-  --primary-light: #e8f0fe;
-  --border:        #cdd5df;
-  --text:          #1f2d3d;
-  --muted:         #6b7785;
-  --success:       #1e6e30;
-  --warning:       #c05800;
-  --danger:        #b83232;
-  --radius:        8px;
-  --shadow:        0 1px 6px rgba(0,0,0,0.1);
+  --primary:  #1a4b8c;
+  --pl:       #e8f0fe;
+  --border:   #d0d7e3;
+  --text:     #1f2d3d;
+  --muted:    #6b7785;
+  --success:  #1e6e30;
+  --warning:  #c05800;
+  --danger:   #b83232;
+  --radius:   10px;
 }
 
 /* ===== Screen ===== */
@@ -20,99 +19,119 @@
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', '微軟正黑體', sans-serif;
-    background: #eef2f7;
+    background: #e8edf5;
     color: var(--text);
     min-height: 100vh;
   }
 
-  /* Header */
+  /* ── Header ──────────────────────────────── */
   .app-header {
     background: var(--primary);
     color: #fff;
-    padding: 18px 0;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    padding: 20px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.18);
   }
-  .app-header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 2px; }
-  .app-header p  { font-size: 0.88rem; opacity: 0.8; margin-top: 4px; }
+  .app-header h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .app-header h1 .ver {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 2px 10px;
+    vertical-align: middle;
+  }
+  .app-header p {
+    font-size: 0.85rem;
+    opacity: 0.75;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
 
-  /* Main */
+  /* ── Main ────────────────────────────────── */
   .form-main {
-    max-width: 1120px;
-    margin: 24px auto;
-    padding: 0 16px 48px;
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 16px 56px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 18px;
   }
 
-  /* Card */
-  .card {
+  /* ── Document Card ───────────────────────── */
+  .doc-card {
     background: #fff;
     border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: var(--shadow);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.09);
     border: 1px solid var(--border);
-  }
-  .card-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--primary);
-    margin-bottom: 16px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid var(--primary-light);
+    overflow: hidden;
   }
 
-  /* Info Grid */
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
+  /* ── ① Info Strip ────────────────────────── */
+  .doc-info-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 18px 24px;
+    background: #f4f7fc;
+    border-bottom: 1px solid var(--border);
   }
-  .field {
+  .info-item {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    flex: 1 1 160px;
   }
-  .field > span {
-    font-size: 0.82rem;
-    font-weight: 600;
+  .info-item.info-narrow { flex: 0 0 110px; max-width: 120px; }
+  .info-item label {
+    font-size: 0.78rem;
+    font-weight: 700;
     color: var(--muted);
     letter-spacing: 0.5px;
+    text-transform: uppercase;
   }
-  .field input {
-    padding: 8px 10px;
+  .info-item input {
+    padding: 7px 10px;
     border: 1px solid var(--border);
     border-radius: 6px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text);
-    transition: border-color 0.15s, box-shadow 0.15s;
+    background: #fff;
+    transition: border-color 0.14s, box-shadow 0.14s;
   }
-  .field input:focus {
+  .info-item input:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(26,75,140,0.12);
+    box-shadow: 0 0 0 3px rgba(26,75,140,0.11);
   }
-  .date-row {
+  .date-inputs {
     display: flex;
     align-items: center;
     gap: 5px;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     color: var(--text);
   }
-  .date-part       { width: 62px; }
-  .docs-row        { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
-  .docs-row input  { width: 80px; }
+  .d-year  { width: 60px; }
+  .d-mo    { width: 48px; }
+  .d-day   { width: 48px; }
 
-  /* Entries Card */
-  .entries-card { padding: 24px; }
-  .entries-grid {
+  /* ── ② Entries ───────────────────────────── */
+  .entries-wrap {
     display: grid;
-    grid-template-columns: 1fr 1px 1fr auto;
-    gap: 24px;
-    align-items: stretch;
+    grid-template-columns: 1fr 1px 1fr;
+    padding: 20px 0;
   }
-  .entries-divider { background: var(--border); }
+  .entries-sep { background: var(--border); }
+
+  .entry-side { padding: 0 24px; }
 
   .side-header {
     display: flex;
@@ -120,122 +139,136 @@
     align-items: center;
     margin-bottom: 12px;
   }
-  .side-header .card-title { margin: 0; border: none; padding: 0; }
-
-  .sum-display       { font-size: 0.88rem; color: var(--muted); }
-  .sum-display strong { color: var(--primary); font-size: 1rem; }
-
-  /* Entry Table */
-  .entry-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 10px; }
-  .entry-table th {
-    background: var(--primary-light);
-    color: var(--primary);
-    padding: 7px 8px;
-    text-align: left;
-    font-size: 0.8rem;
+  .side-label {
+    font-size: 1.05rem;
     font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
   }
-  .entry-table td { padding: 5px 5px; border-bottom: 1px solid #f0f3f7; }
+  .debit-label  { background: #e8f0fe; color: #1a4b8c; }
+  .credit-label { background: #e6f4ea; color: #1e6e30; }
+
+  .sum-badge { font-size: 0.85rem; color: var(--muted); }
+  .sum-badge strong { color: var(--primary); font-size: 0.98rem; }
+
+  .entry-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .entry-table th {
+    background: #f0f4fb;
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 2px solid var(--border);
+  }
+  .entry-table td {
+    padding: 5px 4px;
+    border-bottom: 1px solid #edf0f5;
+  }
+  .entry-table tr:last-child td { border-bottom: none; }
   .entry-table input {
     width: 100%;
-    padding: 6px 8px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 5px;
     font-size: 0.88rem;
     color: var(--text);
+    background: transparent;
+    transition: border-color 0.12s, background 0.12s;
   }
-  .entry-table input:focus { outline: none; border-color: var(--primary); }
+  .entry-table input:hover { border-color: #c8d2e0; background: #fafbfd; }
+  .entry-table input:focus { outline: none; border-color: var(--primary); background: #fff; }
   .entry-table input.amount-input { text-align: right; }
-  .btn-col { width: 36px; }
+  .col-acct { width: 28%; }
+  .col-memo { width: 42%; }
+  .col-amt  { width: 30%; }
 
-  .btn-remove {
-    background: none;
-    border: none;
-    color: var(--danger);
-    cursor: pointer;
-    font-size: 0.95rem;
-    padding: 4px 8px;
-    border-radius: 4px;
-    transition: background 0.12s;
-  }
-  .btn-remove:hover { background: #fde8e8; }
-
-  .btn-add {
-    width: 100%;
-    padding: 8px;
-    background: none;
-    border: 1px dashed var(--primary);
-    color: var(--primary);
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-    transition: background 0.12s;
-  }
-  .btn-add:hover { background: var(--primary-light); }
-
-  /* 附單據 strip (right of entries) */
-  .attached-strip {
+  /* ── ③ Status Row ────────────────────────── */
+  .doc-status-row {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    border-left: 2px solid var(--border);
-    padding: 8px 10px;
-    min-width: 56px;
-    background: #fafbfc;
-    border-radius: 0 var(--radius) var(--radius) 0;
-  }
-  .attached-strip-label {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--primary);
-    line-height: 1.8;
-    text-align: center;
-    letter-spacing: 2px;
-  }
-  .attached-strip-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.88rem;
-    color: var(--muted);
-  }
-  .attached-strip-bottom input {
-    width: 44px;
-    padding: 6px 4px;
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    text-align: center;
-    font-size: 0.9rem;
-  }
-  .attached-strip-bottom input:focus {
-    outline: none;
-    border-color: var(--primary);
+    padding: 11px 24px;
+    border-top: 1px solid var(--border);
+    background: #f4f7fc;
+    gap: 16px;
+    min-height: 50px;
   }
 
-  /* Balance Notice */
   .balance-notice {
-    margin-top: 16px;
-    padding: 10px 16px;
-    border-radius: 6px;
     font-size: 0.88rem;
-    font-weight: 600;
-    text-align: center;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 20px;
   }
   .balance-notice.hidden  { display: none; }
-  .balance-notice.ok      { background: #d4edda; color: var(--success); }
-  .balance-notice.warn    { background: #fff3cd; color: var(--warning); }
+  .balance-notice.ok   { background: #d4edda; color: var(--success); }
+  .balance-notice.warn { background: #fff3cd; color: var(--warning); }
 
-  /* Signatures */
-  .sigs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+  .attached-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
+  .attached-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .attached-input {
+    width: 64px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    text-align: center;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.14s;
+  }
+  .attached-input:focus { outline: none; border-color: var(--primary); }
+  .attached-unit { font-size: 0.88rem; color: var(--muted); }
 
-  /* Action Bar */
+  /* ── ④ Signatures ────────────────────────── */
+  .sigs-strip {
+    display: flex;
+    border-top: 1px solid var(--border);
+  }
+  .sig-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+  }
+  .sig-item:last-child { border-right: none; }
+  .sig-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    padding: 7px 4px 5px;
+    background: #f4f7fc;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 1px;
+  }
+  .sig-item input {
+    border: none;
+    padding: 12px 8px;
+    font-size: 0.88rem;
+    text-align: center;
+    color: var(--text);
+    min-height: 44px;
+    background: transparent;
+  }
+  .sig-item input:focus { outline: none; background: #f8faff; }
+
+  /* ── ⑤ Action Bar ────────────────────────── */
   .action-bar {
     display: flex;
     gap: 12px;
@@ -245,34 +278,39 @@
     background: var(--primary);
     color: #fff;
     border: none;
-    padding: 13px 36px;
+    padding: 13px 40px;
     border-radius: 8px;
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     letter-spacing: 1px;
-    transition: background 0.15s;
+    transition: background 0.14s, transform 0.1s;
   }
-  .btn-primary:hover { background: #153d72; }
+  .btn-primary:hover  { background: #153d72; }
+  .btn-primary:active { transform: scale(0.98); }
   .btn-secondary {
     background: #fff;
     color: var(--muted);
     border: 1px solid var(--border);
-    padding: 13px 24px;
+    padding: 13px 28px;
     border-radius: 8px;
     font-size: 1rem;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.14s;
   }
-  .btn-secondary:hover { background: #f5f7fa; }
+  .btn-secondary:hover { background: #f0f4f8; }
 
-  .version-tag { text-align: center; font-size: 0.75rem; color: #bbb; }
+  .version-tag { text-align: center; font-size: 0.72rem; color: #bbb; }
 
-  /* Responsive */
-  @media (max-width: 760px) {
-    .entries-grid { grid-template-columns: 1fr; }
-    .entries-divider { height: 1px; width: 100%; }
-    .sigs-grid { grid-template-columns: repeat(2, 1fr); }
+  /* ── Responsive ──────────────────────────── */
+  @media (max-width: 800px) {
+    .entries-wrap { grid-template-columns: 1fr; }
+    .entries-sep  { height: 1px; width: 100%; }
+    .entry-side   { padding: 16px 20px; }
+    .sigs-strip   { flex-wrap: wrap; }
+    .sig-item     { min-width: 33%; }
+    .doc-info-strip { gap: 12px; }
+    .info-item.info-narrow { flex: 1 1 90px; }
   }
 }
 
@@ -293,7 +331,6 @@
     color: #000;
   }
 
-  /* Voucher wrapper */
   .voucher {
     border: 2px solid #000;
     width: 100%;
@@ -309,12 +346,8 @@
     border-bottom: 1px solid #000;
     gap: 8px;
   }
-  .v-company {
-    font-size: 10pt;
-    font-weight: bold;
-    color: #444;
-  }
-  .v-title {
+  .v-company { font-size: 10pt; font-weight: bold; color: #444; }
+  .v-title   {
     text-align: center;
     font-size: 20pt;
     font-weight: bold;
@@ -322,15 +355,8 @@
     white-space: nowrap;
   }
   .v-meta { text-align: right; }
-  .v-meta table {
-    margin-left: auto;
-    border-collapse: collapse;
-    font-size: 8.5pt;
-  }
-  .v-meta table td {
-    border: 1px solid #000;
-    padding: 2px 8px;
-  }
+  .v-meta table { margin-left: auto; border-collapse: collapse; font-size: 8.5pt; }
+  .v-meta table td { border: 1px solid #000; padding: 2px 8px; }
   .meta-val { min-width: 55px; }
 
   /* Date row */
@@ -343,6 +369,10 @@
     font-size: 10pt;
   }
   .v-date { font-size: 11pt; letter-spacing: 2px; }
+
+  /* Body = table + attached col */
+  .v-body { display: flex; align-items: stretch; }
+  .v-table { flex: 1; min-width: 0; }
 
   /* Main table */
   .v-table {
@@ -361,7 +391,6 @@
   .th-amt  { font-size: 8pt; }
   .dh      { width: 2.4%; font-size: 7pt; }
 
-  /* data cells — fixed row height so 6 rows fill the page proportionally */
   .v-table tbody tr { height: 20pt; }
   .tc {
     text-align: left;
@@ -372,80 +401,43 @@
     text-overflow: ellipsis;
     vertical-align: middle;
   }
-  .dc {
-    text-align: center;
-    font-size: 9.5pt;
-    padding: 0;
-    vertical-align: middle;
-  }
+  .dc { text-align: center; font-size: 9.5pt; padding: 0; vertical-align: middle; }
   .total-row td { font-weight: bold; border-top: 2px solid #000; }
 
-  /* Table body + attached column wrapper */
-  .v-body {
-    display: flex;
-    align-items: stretch;
-  }
-  .v-table { flex: 1; min-width: 0; }
-
-  /* 附單據 vertical column */
+  /* 附單據 vertical column — wider to match original */
   .v-attached-col {
     border-left: 1px solid #000;
-    width: 18pt;
+    width: 36pt;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 3pt 2pt;
+    align-items: center;
+    padding: 6pt 3pt;
   }
   .v-attached-label {
     writing-mode: vertical-lr;
     text-orientation: mixed;
-    font-size: 8.5pt;
-    text-align: center;
+    font-size: 9pt;
+    letter-spacing: 6pt;
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    letter-spacing: 4pt;
   }
   .v-attached-zhang {
-    font-size: 8.5pt;
+    font-size: 9pt;
     text-align: center;
-    line-height: 1.4;
+    line-height: 1.5;
   }
 
-  /* Footer */
-  .v-footer {
-    display: flex;
-    border-top: 1px solid #000;
-    align-items: stretch;
-  }
-  .v-sigs { display: flex; flex: 1; }
-  .v-sig  {
-    flex: 1;
-    border-right: 1px solid #000;
-    display: flex;
-    flex-direction: column;
-  }
+  /* Footer — signatures */
+  .v-footer { display: flex; border-top: 1px solid #000; align-items: stretch; }
+  .v-sigs   { display: flex; flex: 1; }
+  .v-sig    { flex: 1; border-right: 1px solid #000; display: flex; flex-direction: column; }
   .v-sig:last-child { border-right: none; }
   .sig-label {
-    font-size: 8pt;
-    padding: 3px 2px;
-    text-align: center;
-    border-bottom: 1px solid #000;
-    background: #f5f5f5;
+    font-size: 8pt; padding: 3px 2px; text-align: center;
+    border-bottom: 1px solid #000; background: #f5f5f5;
   }
-  .sig-val {
-    padding: 10px 4px;
-    min-height: 32px;
-    text-align: center;
-    font-size: 9pt;
-  }
-  .v-attached {
-    padding: 8px 14px;
-    font-size: 9pt;
-    white-space: nowrap;
-    display: flex;
-    align-items: center;
-    border-left: 1px solid #000;
-  }
+  .sig-val { padding: 10px 4px; min-height: 32px; text-align: center; font-size: 9pt; }
 }

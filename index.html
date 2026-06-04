@@ -8,125 +8,115 @@
 </head>
 <body>
 
-<!-- ======= 操作介面 ======= -->
 <div id="app" class="no-print">
   <header class="app-header">
-    <div class="header-inner">
-      <h1>轉帳傳票</h1>
-      <p>填寫完成後點擊「列印 / 匯出 PDF」進行簽核</p>
-    </div>
+    <h1>轉　帳　傳　票 <span class="ver">v1.3.0</span></h1>
+    <p>填寫完成後點擊「列印 / 匯出 PDF」進行簽核</p>
   </header>
 
   <main class="form-main">
+    <div class="doc-card">
 
-    <!-- 基本資訊 -->
-    <div class="card">
-      <div class="card-title">基本資訊</div>
-      <div class="info-grid">
-        <label class="field">
-          <span>公司名稱</span>
+      <!-- ① 基本資訊列 -->
+      <div class="doc-info-strip">
+        <div class="info-item">
+          <label>公司名稱</label>
           <input id="company-name" type="text" placeholder="（選填）">
-        </label>
-        <label class="field">
-          <span>總號</span>
-          <input id="total-no" type="text">
-        </label>
-        <label class="field">
-          <span>轉帳號數</span>
-          <input id="transfer-no" type="text">
-        </label>
-        <label class="field">
-          <span>日期（民國）</span>
-          <div class="date-row">
-            <input id="roc-year" type="number" placeholder="114" class="date-part"> 年
-            <input id="month" type="number" placeholder="1" min="1" max="12" class="date-part"> 月
-            <input id="day" type="number" placeholder="1" min="1" max="31" class="date-part"> 日
+        </div>
+        <div class="info-item date-item">
+          <label>日期（民國）</label>
+          <div class="date-inputs">
+            <input id="roc-year"  type="number" placeholder="114" class="d-year"> 年
+            <input id="month"     type="number" placeholder="1" min="1" max="12" class="d-mo"> 月
+            <input id="day"       type="number" placeholder="1" min="1" max="31" class="d-day"> 日
           </div>
-        </label>
+        </div>
+        <div class="info-item info-narrow">
+          <label>總號</label>
+          <input id="total-no" type="text">
+        </div>
+        <div class="info-item info-narrow">
+          <label>轉帳號數</label>
+          <input id="transfer-no" type="text">
+        </div>
       </div>
-    </div>
 
-    <!-- 借方 / 貸方 -->
-    <div class="card entries-card">
-      <div class="entries-grid">
+      <!-- ② 借方 / 貸方表格 -->
+      <div class="entries-wrap">
 
         <!-- 借方 -->
         <div class="entry-side">
           <div class="side-header">
-            <div class="card-title">借方</div>
-            <div id="debit-sum" class="sum-display">合計：<strong>0</strong> 元</div>
+            <span class="side-label debit-label">借方</span>
+            <span id="debit-sum" class="sum-badge">合計：<strong>0</strong> 元</span>
           </div>
           <table class="entry-table">
             <thead>
               <tr>
-                <th>會計科目</th>
-                <th>摘要</th>
-                <th>金額（元）</th>
+                <th class="col-acct">會計科目</th>
+                <th class="col-memo">摘要</th>
+                <th class="col-amt">金額（元）</th>
               </tr>
             </thead>
             <tbody id="debit-body"></tbody>
           </table>
         </div>
 
-        <div class="entries-divider"></div>
+        <div class="entries-sep"></div>
 
         <!-- 貸方 -->
         <div class="entry-side">
           <div class="side-header">
-            <div class="card-title">貸方</div>
-            <div id="credit-sum" class="sum-display">合計：<strong>0</strong> 元</div>
+            <span class="side-label credit-label">貸方</span>
+            <span id="credit-sum" class="sum-badge">合計：<strong>0</strong> 元</span>
           </div>
           <table class="entry-table">
             <thead>
               <tr>
-                <th>會計科目</th>
-                <th>摘要</th>
-                <th>金額（元）</th>
+                <th class="col-acct">會計科目</th>
+                <th class="col-memo">摘要</th>
+                <th class="col-amt">金額（元）</th>
               </tr>
             </thead>
             <tbody id="credit-body"></tbody>
           </table>
         </div>
-      </div>
 
-      <div id="balance-notice" class="balance-notice hidden"></div>
+      </div><!-- /entries-wrap -->
 
-      <!-- 附單據（表格右側，對應原始表單位置） -->
-      <div class="attached-strip">
-        <div class="attached-strip-label">附<br>單<br>據</div>
-        <div class="attached-strip-bottom">
-          <input id="attached-docs" type="number" min="0" placeholder="0">
-          <span>張</span>
+      <!-- ③ 狀態 + 附單據（同一列） -->
+      <div class="doc-status-row">
+        <div id="balance-notice" class="balance-notice hidden"></div>
+        <div class="attached-field">
+          <span class="attached-label">附單據</span>
+          <input id="attached-docs" type="number" min="0" placeholder="0" class="attached-input">
+          <span class="attached-unit">張</span>
         </div>
       </div>
-    </div>
 
-    <!-- 簽核欄位 -->
-    <div class="card">
-      <div class="card-title">簽核欄位</div>
-      <div class="sigs-grid">
-        <label class="field"><span>核　准</span><input id="sig-approve" type="text"></label>
-        <label class="field"><span>會　計</span><input id="sig-accounting" type="text"></label>
-        <label class="field"><span>覆　核</span><input id="sig-review" type="text"></label>
-        <label class="field"><span>出　納</span><input id="sig-cashier" type="text"></label>
-        <label class="field"><span>登　帳</span><input id="sig-posted" type="text"></label>
-        <label class="field"><span>製　單</span><input id="sig-prepared" type="text"></label>
+      <!-- ④ 簽核 -->
+      <div class="sigs-strip">
+        <div class="sig-item"><div class="sig-name">核　准</div><input id="sig-approve"    type="text"></div>
+        <div class="sig-item"><div class="sig-name">會　計</div><input id="sig-accounting" type="text"></div>
+        <div class="sig-item"><div class="sig-name">覆　核</div><input id="sig-review"     type="text"></div>
+        <div class="sig-item"><div class="sig-name">出　納</div><input id="sig-cashier"    type="text"></div>
+        <div class="sig-item"><div class="sig-name">登　帳</div><input id="sig-posted"     type="text"></div>
+        <div class="sig-item"><div class="sig-name">製　單</div><input id="sig-prepared"   type="text"></div>
       </div>
-    </div>
 
-    <!-- 操作按鈕 -->
+    </div><!-- /doc-card -->
+
+    <!-- ⑤ 操作按鈕 -->
     <div class="action-bar">
-      <button class="btn-primary" id="print-btn">列印 / 匯出 PDF</button>
+      <button class="btn-primary"   id="print-btn">列印 / 匯出 PDF</button>
       <button class="btn-secondary" id="clear-btn">清除重填</button>
     </div>
 
-    <div class="version-tag">v1.2.0</div>
+    <div class="version-tag">v1.3.0</div>
   </main>
 </div>
 
-<!-- ======= 列印範圍 ======= -->
 <div id="print-area" class="print-only"></div>
-
 <script src="app.js"></script>
 </body>
 </html>
