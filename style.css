@@ -272,10 +272,6 @@
     font-weight: bold;
     color: #444;
   }
-  .v-bank-name {
-    font-size: 7.5pt;
-    color: #888;
-  }
   .v-title {
     text-align: center;
     font-size: 20pt;
@@ -323,7 +319,8 @@
   .th-amt  { font-size: 8pt; }
   .dh      { width: 2.4%; font-size: 7pt; }
 
-  /* data cells */
+  /* data cells — fixed row height so 6 rows fill the page proportionally */
+  .v-table tbody tr { height: 20pt; }
   .tc {
     text-align: left;
     padding: 3px 4px;
@@ -331,11 +328,13 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    vertical-align: middle;
   }
   .dc {
     text-align: center;
     font-size: 9.5pt;
-    padding: 2px 0;
+    padding: 0;
+    vertical-align: middle;
   }
   .total-row td { font-weight: bold; border-top: 2px solid #000; }
 

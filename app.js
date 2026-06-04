@@ -88,7 +88,6 @@ function blankCells(n = 11) {
 function printVoucher() {
   const g = id => document.getElementById(id).value.trim();
 
-  const bankName   = g('bank-name')   || '合作金庫銀行';
   const company    = g('company-name');
   const totalNo    = g('total-no');
   const transferNo = g('transfer-no');
@@ -131,7 +130,6 @@ function printVoucher() {
   <div class="v-head">
     <div>
       ${company ? `<div class="v-company">${esc(company)}</div>` : ''}
-      <div class="v-bank-name">${esc(bankName)}</div>
     </div>
     <div class="v-title">轉 帳 傳 票</div>
     <div class="v-meta">
@@ -207,22 +205,21 @@ function clearForm() {
     'company-name'
   ];
   fields.forEach(id => { document.getElementById(id).value = ''; });
-  document.getElementById('bank-name').value = '合作金庫銀行';
 
   state.debit  = [];
   state.credit = [];
   document.getElementById('debit-body').innerHTML  = '';
   document.getElementById('credit-body').innerHTML = '';
   refreshTotals();
-  addRow('debit');
-  addRow('credit');
+  for (let i = 0; i < 6; i++) addRow('debit');
+  for (let i = 0; i < 6; i++) addRow('credit');
   localStorage.removeItem('voucher_draft');
 }
 
 // ── LocalStorage persistence ─────────────────────────────
 function save() {
   const meta = {};
-  ['bank-name','company-name','total-no','transfer-no','roc-year','month','day',
+  ['company-name','total-no','transfer-no','roc-year','month','day',
    'attached-docs','sig-approve','sig-accounting','sig-review','sig-cashier',
    'sig-posted','sig-prepared'].forEach(id => {
     meta[id] = document.getElementById(id).value;
@@ -272,7 +269,7 @@ function restoreRow(side, entry) {
 
 // ── Meta field auto-save ─────────────────────────────────
 function bindMetaSave() {
-  ['bank-name','company-name','total-no','transfer-no','roc-year','month','day',
+  ['company-name','total-no','transfer-no','roc-year','month','day',
    'attached-docs','sig-approve','sig-accounting','sig-review','sig-cashier',
    'sig-posted','sig-prepared'].forEach(id => {
     const el = document.getElementById(id);
@@ -291,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const restored = restore();
   if (!restored) {
-    addRow('debit');
-    addRow('credit');
+    for (let i = 0; i < 6; i++) addRow('debit');
+    for (let i = 0; i < 6; i++) addRow('credit');
   }
 });
